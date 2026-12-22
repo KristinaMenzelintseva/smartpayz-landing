@@ -878,13 +878,10 @@ html.mo .ft .wm.vis path{transform:none}
   var EZ='cubic-bezier(.22,1,.36,1)';
   function asmOnce(box){var ps=parts(box.querySelector('svg')),st=Math.min(70,900/ps.length);
     ps.forEach(function(p,i){p.getAnimations().forEach(function(a){a.cancel()});p.animate([{opacity:0,transform:'translateY(-34px)'},{opacity:1,transform:'none'}],{duration:800,delay:120+i*st,easing:EZ,fill:'backwards'})})}
-  function asmLoop(box){var ps=parts(box.querySelector('svg')),st=Math.min(90,1500/ps.length),D=8000;
-    ps.forEach(function(p,i){var d0=i*st;p.animate([
-      {opacity:0,transform:'translateY(-30px)',offset:0,easing:EZ},
-      {opacity:1,transform:'none',offset:.12},
-      {opacity:1,transform:'none',offset:.8,easing:'ease-in'},
-      {opacity:0,transform:'translateY(14px)',offset:.9},
-      {opacity:0,transform:'translateY(14px)',offset:1}],{duration:D,delay:d0,iterations:Infinity,fill:'backwards'})})}
+  function asmLoop(box){var ps=parts(box.querySelector('svg')),st=Math.min(90,1500/ps.length);
+    ps.forEach(function(p,i){var d0=i*st,amp=i<2?2:3+(i%4)*1.5,dur=2400+(i%5)*420;
+      p.animate([{opacity:0,transform:'translateY(-30px)'},{opacity:1,transform:'none'}],{duration:900,delay:d0,easing:EZ,fill:'backwards'});
+      p.animate([{transform:'translateY(0)'},{transform:'translateY(-'+amp+'px)'},{transform:'translateY(0)'}],{duration:dur,delay:d0+900+(i%3)*260,iterations:Infinity,easing:'ease-in-out',composite:'add'})})}
   if(mo){var ao=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ao.unobserve(e.target);asmLoop(e.target)}})},{threshold:.35});
     document.querySelectorAll('[data-asm="loop"]').forEach(function(b){ao.observe(b)})}
 
