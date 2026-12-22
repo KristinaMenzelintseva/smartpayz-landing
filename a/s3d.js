@@ -30,10 +30,10 @@ export function mountS(el,{speed=0.32,tilt=-0.18,depth=56}={}){
   const mesh=new THREE.Mesh(geo,[front,side]),g=new THREE.Group();g.add(mesh);g.rotation.x=tilt;scene.add(g);
   scene.add(new THREE.AmbientLight(0xffffff,1.55));
   const dl=new THREE.DirectionalLight(0xffffff,1.1);dl.position.set(.4,.6,1);scene.add(dl);
-  const c=r.domElement;c.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block';el.appendChild(c);el.classList.add('gl');
-  function size(){const b=el.getBoundingClientRect(),w=Math.max(b.width,el.clientWidth),h=Math.max(b.height,el.clientHeight);
+  const c=r.domElement;c.style.cssText='position:absolute;left:-30%;top:-30%;width:160%;height:160%;display:block;pointer-events:none';el.appendChild(c);el.classList.add('gl');
+  function size(){const b=el.getBoundingClientRect(),w=Math.max(b.width,el.clientWidth)*1.6,h=Math.max(b.height,el.clientHeight)*1.6;
     const dpr=Math.min(2,window.devicePixelRatio||1);r.setPixelRatio(dpr);r.setSize(w,h,false);cam.aspect=w/h;
-    const fit=430/(2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2)));cam.position.z=fit*Math.max(1,1/cam.aspect)+40;cam.updateProjectionMatrix()}
+    const fit=430*1.6/(2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2)));cam.position.z=fit*Math.max(1,1/cam.aspect)+40;cam.updateProjectionMatrix()}
   size();new ResizeObserver(size).observe(el);addEventListener('resize',size);
   let vis=true,last=performance.now(),a=0;
   new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){last=performance.now();requestAnimationFrame(loop)}}).observe(el);

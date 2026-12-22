@@ -90,6 +90,9 @@ html.mo .div.vis::after{animation:sweep 2.6s var(--ease) .2s both}
 .card .cb .im::before{content:"";position:absolute;left:7.4%;top:9.4%;width:86.2%;height:82%;background:radial-gradient(circle,#ffffff38 1px,transparent 1.4px) 0 0/12.4% 16.6%;opacity:.8}
 .card .ob{position:absolute;inset:0;display:grid;place-items:center;transition:scale .8s var(--ease)}
 .card .ob svg{max-width:84%;height:auto;overflow:visible}
+html.mo .drift svg,html.mo .pvs>div svg{animation:drift 6s ease-in-out infinite}
+.card:nth-child(2) .drift svg{animation-delay:-1.5s}.card:nth-child(3) .drift svg{animation-delay:-3s}.card:nth-child(4) .drift svg{animation-delay:-4.5s}
+@keyframes drift{0%,100%{transform:translateY(4px)}50%{transform:translateY(-6px)}}
 .card .ob .pc,.pvs .pc{transform-box:fill-box}
 
 .card:hover .cb{border-color:#0060ff88}.card:hover .ob{scale:1.05}
@@ -875,11 +878,8 @@ html.mo .ft .wm.vis path{transform:none}
     return best?[].slice.call(best.children).filter(function(e){return e.tagName!=='mask'}):[]}
   var EZ='cubic-bezier(.22,1,.36,1)';
   function asmOnce(box){var ps=parts(box.querySelector('svg')),st=Math.min(70,900/ps.length);
-    ps.forEach(function(p,i){p.getAnimations().forEach(function(a){a.cancel()});var d0=120+i*st,amp=i<2?2:3+(i%4)*1.5;p.animate([{opacity:0,transform:'translateY(-34px)'},{opacity:1,transform:'none'}],{duration:800,delay:d0,easing:EZ,fill:'backwards'});p.animate([{transform:'translateY(0)'},{transform:'translateY(-'+amp+'px)'},{transform:'translateY(0)'}],{duration:2400+(i%5)*420,delay:d0+800+(i%3)*260,iterations:Infinity,easing:'ease-in-out',composite:'add'})})}
-  function asmLoop(box){var ps=parts(box.querySelector('svg')),st=Math.min(90,1500/ps.length);
-    ps.forEach(function(p,i){var d0=i*st,amp=i<2?2:3+(i%4)*1.5,dur=2400+(i%5)*420;
-      p.animate([{opacity:0,transform:'translateY(-30px)'},{opacity:1,transform:'none'}],{duration:900,delay:d0,easing:EZ,fill:'backwards'});
-      p.animate([{transform:'translateY(0)'},{transform:'translateY(-'+amp+'px)'},{transform:'translateY(0)'}],{duration:dur,delay:d0+900+(i%3)*260,iterations:Infinity,easing:'ease-in-out',composite:'add'})})}
+    ps.forEach(function(p,i){p.getAnimations().forEach(function(a){a.cancel()});p.animate([{opacity:0,transform:'translateY(-24px)'},{opacity:1,transform:'none'}],{duration:900,delay:120+i*st,easing:EZ,fill:'backwards'})})}
+  function asmLoop(box){asmOnce(box);box.classList.add('drift')}
   if(mo){var ao=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ao.unobserve(e.target);asmLoop(e.target)}})},{threshold:.35});
     document.querySelectorAll('[data-asm="loop"]').forEach(function(b){ao.observe(b)})}
 
