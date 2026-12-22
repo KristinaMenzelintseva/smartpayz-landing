@@ -38,7 +38,7 @@ export function mountS(el,{speed=0.32,tilt=-0.18,depth=56}={}){
   let vis=true,last=performance.now(),a=0;
   new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){last=performance.now();requestAnimationFrame(loop)}}).observe(el);
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function loop(t){if(!vis)return;const dt=Math.min(.05,(t-last)/1000);last=t;if(!still)a+=dt*speed;g.rotation.y=a;r.render(scene,cam);requestAnimationFrame(loop)}
-  requestAnimationFrame(loop);return true;
+  function loop(t){if(!vis)return;const dt=Math.min(.05,(t-last)/1000);last=t;if(!still&&!el.s3dHold)a+=dt*speed;g.rotation.y=a;r.render(scene,cam);requestAnimationFrame(loop)}
+  el.s3dSet=v=>{a=v;g.rotation.y=a;r.render(scene,cam)};requestAnimationFrame(loop);return true;
 }
 document.querySelectorAll('[data-s3d]').forEach(el=>mountS(el,JSON.parse(el.dataset.s3d||'{}')));
