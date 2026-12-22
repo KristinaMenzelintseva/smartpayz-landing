@@ -145,7 +145,7 @@ h1,h2,h3,.disp{text-wrap:balance}p{text-wrap:pretty}
 .pvs>div svg{width:100%;height:100%;overflow:visible}
 .pvs>div.in{opacity:1}.pvs>div.up,.pvs>div.dn{opacity:0}
 .ln.flow path{stroke-dasharray:3 5}
-html.mo .ln.flow path{animation:dash 1.4s linear infinite}
+html.mo .ln.flow path{animation:dash 1.1s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-16}}
 .plat .div{margin:80px -56px 0}
 
@@ -348,7 +348,7 @@ html.mo .ft .wm.vis path{transform:none}
 <!-- hero -->
 <section class="hero">
   <img class="bg" src="a/hero_bg.webp" alt="" width="1691" height="843" fetchpriority="high">
-  <div class="s" data-s3d='{"speed":0.34,"tilt":0.16}'><img class="fb" src="a/hero_s.svg" alt="" width="432" height="413"></div>
+  <div class="s" data-s3d='{"speed":0.43,"tilt":0.16}'><img class="fb" src="a/hero_s.svg" alt="" width="432" height="413"></div>
   <h1><span class="ln"><span style="--d:.35s">Payment Performance</span></span><span class="ln"><span style="--d:.5s">and Control Platform</span></span></h1>
 </section>
 
@@ -794,7 +794,7 @@ html.mo .ft .wm.vis path{transform:none}
 <path d="M53.7979 46.6262L26.5391 62.4076V32.2795L53.7979 16.4981V46.6262Z" fill="#262B34" stroke-width="1.43467" stroke-linejoin="round" stroke="#59626F"/>
 <path d="M26.5429 0.717337L53.8017 16.4987L26.5429 32.2802L0.71875 16.4987L26.5429 0.717337Z" fill="#3A404A" stroke-width="1.43467" stroke-linejoin="round" stroke="#59626F"/>
 </g>
-</g></g></svg><div class="s3" aria-hidden="true" data-s3d='{"speed":0.3,"tilt":0.26}'><img class="fb" src="a/hero_s.svg" alt="" width="432" height="413"></div></div>
+</g></g></svg><div class="s3" aria-hidden="true" data-s3d='{"speed":0.38,"tilt":0.26}'><img class="fb" src="a/hero_s.svg" alt="" width="432" height="413"></div></div>
     <div class="col r">
       <div class="q rv" style="--d:.05s"><p>Do you have full visibility into exactly why a transaction fails, in real time?</p><div class="yn"><button class="on" aria-pressed="true">No</button><button aria-pressed="false">Yes</button></div><span class="res">SmartPayz logs every decline with full context.</span></div>
       <div class="q rv" style="--d:.15s"><p>Are you able to instantly configure market-specific payment flows that respect local player preferences?</p><div class="yn"><button class="on" aria-pressed="true">No</button><button aria-pressed="false">Yes</button></div><span class="res">Configure UX and logic per market in SmartPayz.</span></div>
@@ -994,11 +994,11 @@ html.mo .ft .wm.vis path{transform:none}
   function(svg){var ps=parts(svg),fill=wrap(ps[17]),knob=wrap(ps[18]),sw=wrap(ps[12]);
     var hi=[overlay(ps[5],W1),overlay(ps[6],B1),overlay(ps[7],B1)];
     [ps[3],ps[4]].forEach(function(g){g.classList.add('ln','flow')});
-    var Ox=88.25,Oy=101.25,f0=28/52,ph=Math.asin((f0-.5)/.17);
-    return function(t){var f=.5+.17*Math.sin(t*2*Math.PI/5.5+ph),s=f/f0,a=1+(s-1)/2,b=(s-1)/4,c=s-1;
+    var Ox=88.25,Oy=101.25,f0=28/52,ph=Math.asin((f0-.5)/.2);
+    return function(t){var f=.5+.2*Math.sin(t*2*Math.PI/5.5+ph),s=f/f0,a=1+(s-1)/2,b=(s-1)/4,c=s-1;
       fill.setAttribute('transform','matrix('+[a,b,c,a,Ox-(a*Ox+c*Oy),Oy-(b*Ox+a*Oy)].map(function(v){return v.toFixed(4)}).join(' ')+')');
       knob.setAttribute('transform',tr((f-f0)*52,(f-f0)*26));
-      var k=win(md(t/6),.25,.75,.07);sw.setAttribute('transform',tr(-18*k,-9*k));
+      var k=win(md(t/6),.25,.75,.07);sw.setAttribute('transform',tr(-22*k,-11*k));
       for(var i=0;i<3;i++){var act=win(md(t/7.5-i/3+.05),0,.38,.05);hi[i].setAttribute('opacity',(i?act:1-act).toFixed(3))}}},
   function(svg){var bs=[].filter.call(svg.querySelectorAll('path'),function(p){return p.getAttribute('fill')==='#161616'});
     var cs=bs.map(function(b){var g=b.parentNode;while(g.parentNode!==svg&&g.parentNode.querySelectorAll('path[fill="#161616"]').length===1)g=g.parentNode;var r=g.getBBox();return {g:g,x:r.x,y:r.y}});
@@ -1015,14 +1015,14 @@ html.mo .ft .wm.vis path{transform:none}
     var us=[4,5,6,7].map(function(i){var g=ps[i],b=g.getBBox(),fx=b.x+b.width/2,fy=b.y+b.height,X=(fx-cx)/rx,Y=(fy-cy)/ry,pth=[].slice.call(g.querySelectorAll('path'));
       return {w:wrap(g),fx:fx,fy:fy,r:Math.sqrt(X*X+Y*Y),a:Math.atan2(Y,X),p:pth,c:hx(pth[0].getAttribute('fill')||'#C0C4CC')}});
     return function(t){var e=sm(t/2);
-      rp.forEach(function(c,i){var p=md(t/3.2+i/2),s=1+.75*p;c.setAttribute('transform','translate('+cx+' '+cy+') scale('+s.toFixed(3)+') translate('+(-cx)+' '+(-cy)+')');c.setAttribute('opacity',(e*.7*(1-p)).toFixed(3))});
+      rp.forEach(function(c,i){var p=md(t/3.2+i/2),s=1+.95*p;c.setAttribute('transform','translate('+cx+' '+cy+') scale('+s.toFixed(3)+') translate('+(-cx)+' '+(-cy)+')');c.setAttribute('opacity',(e*.7*(1-p)).toFixed(3))});
       us.forEach(function(u){var th=u.a+t*2*Math.PI/28,px=cx+rx*u.r*Math.cos(th),py=cy+ry*u.r*Math.sin(th),d=(Math.sin(th)+1)/2,sc=1+(.88+.2*d-1)*e;
         u.w.setAttribute('transform','translate('+px.toFixed(2)+' '+py.toFixed(2)+') scale('+sc.toFixed(3)+') translate('+(-u.fx).toFixed(2)+' '+(-u.fy).toFixed(2)+')');
         var col=mix(u.c,BK.map(function(v,j){return v+(FR[j]-v)*d}),e);u.p.forEach(function(p){p.setAttribute('fill',col)})})}}];
 
   var PV=[
   function(svg){var fl=wrap(svg.querySelector('[data-float]')),gl=[].map.call(svg.querySelectorAll('[data-glow]'),function(g){return overlay(g,BI)});
-    return function(t){var e=Math.min(1,t/.6);fl.setAttribute('transform',tr(0,-7*(1-Math.cos(t*2*Math.PI/3.2))/2));
+    return function(t){var e=Math.min(1,t/.6);fl.setAttribute('transform',tr(0,-9*(1-Math.cos(t*2*Math.PI/3.2))/2));
       gl.forEach(function(o,i){o.setAttribute('opacity',(.95*e*bump(md(t/2.4-i/4),.16)).toFixed(3))})}},
   function(svg){var ks=[].map.call(svg.querySelectorAll('[data-knob]'),function(g){var k0=+g.dataset.k;return {w:wrap(g),k0:k0,f:svg.querySelector('[data-fill="'+g.dataset.knob+'"] path'),y:+svg.querySelector('[data-fill="'+g.dataset.knob+'"]').dataset.y,ph:Math.asin((k0-5)/3.2)}});
     return function(t){ks.forEach(function(k,j){var x=5+3.2*Math.sin(t*2*Math.PI/[3.4,4.2,3.8][j]+k.ph),q=P(x-k.k0,0,0);
@@ -1030,16 +1030,16 @@ html.mo .ft .wm.vis path{transform:none}
   function(svg){var rt=[].map.call(svg.querySelectorAll('[data-route] path'),function(p){return p}),ds=[].map.call(svg.querySelectorAll('[data-dst]'),function(g){return overlay(g,BI)});
     return function(t){var e=Math.min(1,t/.5);for(var i=0;i<4;i++){var a=win(md(t/4.4-i/4+.02),0,.25,.04);rt[i].style.opacity=(1-(.75*(1-a))*e).toFixed(3);ds[i].setAttribute('opacity',(.9*a*e).toFixed(3))}}},
   function(svg){var bs=[].map.call(svg.querySelectorAll('[data-bar]'),function(g){return {v:g.dataset.bar.split(',').map(Number),p:g.querySelectorAll('path')}});
-    return function(t){var e=Math.min(1,t/.8);bs.forEach(function(b,i){var v=b.v,h=v[5]*(1+.3*e*Math.sin(t*2*Math.PI/2.2+i*1.3)),d=boxD(v[0],v[1],v[2],v[3],v[4],h);for(var j=0;j<3;j++)b.p[j].setAttribute('d',d[j])})}},
+    return function(t){var e=Math.min(1,t/.8);bs.forEach(function(b,i){var v=b.v,h=v[5]*(1+.38*e*Math.sin(t*2*Math.PI/2.2+i*1.3)),d=boxD(v[0],v[1],v[2],v[3],v[4],h);for(var j=0;j<3;j++)b.p[j].setAttribute('d',d[j])})}},
   function(svg){var cd=wrap(svg.querySelector('[data-card]')),sc=svg.querySelector('[data-screen]'),gl=sc.querySelector('path').cloneNode(false);gl.setAttribute('fill','#9CC2FF');gl.setAttribute('opacity','0');sc.appendChild(gl);
-    return function(t){var k=win(md(t/3),.12,.6,.12),m=.9*k;cd.setAttribute('transform',tr(m*IC,-m*IS));gl.setAttribute('opacity',(.55*k).toFixed(3))}}];
+    return function(t){var k=win(md(t/3),.12,.6,.12),m=1.1*k;cd.setAttribute('transform',tr(m*IC,-m*IS));gl.setAttribute('opacity',(.55*k).toFixed(3))}}];
 
   if(mo){
     var cio=new IntersectionObserver(function(es){es.forEach(function(e){var s=e.target._lv;if(!s)return;if(e.isIntersecting&&!s.t0)s.t0=performance.now();s.on=e.isIntersecting})});
     document.querySelectorAll('.card .ob').forEach(function(b,i){if(!CARD[i])return;var s={on:false,t0:0,fn:CARD[i](b.querySelector('svg'))};b._lv=s;live.push(s);cio.observe(b)});
     var pvL=[].map.call(document.querySelectorAll('.pvs>div'),function(b,i){var s={on:false,t0:performance.now(),fn:PV[i](b.querySelector('svg'))};live.push(s);return s});
     var pvE=document.querySelector('.pv');pvE._lv={set on(v){pvL.forEach(function(s){s.on=v})},get on(){return false},t0:1};cio.observe(pvE);
-    (function lp(now){for(var i=0;i<live.length;i++){var s=live[i];if(s.on&&s.t0)s.fn((now-s.t0)/1000)}requestAnimationFrame(lp)})(performance.now());
+    (function lp(now){for(var i=0;i<live.length;i++){var s=live[i];if(s.on&&s.t0)s.fn((now-s.t0)/1000*1.25)}requestAnimationFrame(lp)})(performance.now());
   }
 
   /* quiz cubes slide along the grid, the loose one hovers */
@@ -1047,9 +1047,9 @@ html.mo .ft .wm.vis path{transform:none}
     new IntersectionObserver(function(es){qon=es[0].isIntersecting;if(qon&&!qst)qst=performance.now()}).observe(document.querySelector('.qz .ill'));
     live.push({get on(){return qon},get t0(){return qst},fn:function(t){
       var a=win(md(t/7),.15,.6,.12),b=win(md(t/8.5+.5),.1,.55,.12);
-      qcs[0].setAttribute('transform',tr(-26*a,14.8*a));
-      qcs[1].setAttribute('transform',tr(-34*b,-19.4*b));
-      qcs[2].setAttribute('transform',tr(0,-9*(1-Math.cos(t*2*Math.PI/3.6))/2))}})}
+      qcs[0].setAttribute('transform',tr(-32*a,18.2*a));
+      qcs[1].setAttribute('transform',tr(-42*b,-24*b));
+      qcs[2].setAttribute('transform',tr(0,-11*(1-Math.cos(t*2*Math.PI/3.6))/2))}})}
 
   /* quiz */
   var qs=[].slice.call(document.querySelectorAll('.q')),score=document.querySelector('.qscore');
