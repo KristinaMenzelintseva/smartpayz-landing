@@ -92,7 +92,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 /* quiz */
 .quiz{padding:80px 0 0;position:relative}
 .quiz h2{text-align:center}
-.quiz .sub{width:624px;margin:32px auto 0;text-align:center;font:500 21px/25.2px var(--sans);color:#ffffff80}
+h1,h2,h3,.disp{text-wrap:balance}p{text-wrap:pretty}
+@media (max-width:1099px){br.dk{display:none}}
+.quiz .sub{width:640px;text-wrap:balance;margin:32px auto 0;text-align:center;font:500 21px/25.2px var(--sans);color:#ffffff80}
 .qz{position:relative;height:571px;margin:100px 56px 0}
 .qz .col{position:absolute;top:59px;width:500px}
 .qz .col.l{left:0}.qz .col.r{right:0}
@@ -695,7 +697,7 @@ html.mo .ft .wm.vis path{transform:none}
 <!-- quiz -->
 <section class="quiz">
   <h2 class="disp rv">Is your payment stack<br>holding you back?</h2>
-  <p class="sub rv" style="--d:.08s">Answer 4 quick questions to find out where SmartPayz makes the difference.</p>
+  <p class="sub rv" style="--d:.08s">Answer 4 quick questions to find out where SmartPayz<br class="dk"> makes the difference.</p>
   <div class="qz">
     <div class="col l">
       <div class="q rv"><p>If your primary PSP goes down at 11PM on a Friday, do you have automated cascading fallbacks to keep transactions flowing?</p><div class="yn"><button class="on" aria-pressed="true">No</button><button aria-pressed="false">Yes</button></div><span class="res">SmartPayz reroutes in real time, at any hour.</span></div>
