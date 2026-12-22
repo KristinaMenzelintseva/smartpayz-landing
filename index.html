@@ -247,10 +247,7 @@ html.mo .ln.flow path{animation:dash 1.4s linear infinite}
 .disc{background:var(--blue);padding:0 24px 22px;text-align:center;font:400 12px/16px var(--sans);color:#ffffff88;letter-spacing:0}
 
 /* reveal */
-html.mo .rv{opacity:0;transform:translateY(60px);transition:opacity 1.1s var(--ease),transform 1.3s var(--ease);transition-delay:var(--d,0s)}
-html.mo .rv.vis{opacity:1;transform:none}
-html.mo .rv-s{opacity:0;transform:scale(.94);transition:opacity 1.1s var(--ease),transform 1.3s var(--ease);transition-delay:var(--d,0s)}
-html.mo .rv-s.vis{opacity:1;transform:none}
+html.mo .rv,html.mo .rv-s{opacity:0;transition-property:background-color,border-color,color;will-change:opacity,translate,scale}
 html.mo .hero h1 .ln>span{animation:lineUp 1.2s var(--ease) both;animation-delay:var(--d)}
 @keyframes lineUp{from{transform:translateY(110%)}}
 html.mo .hero .s{animation:sIn 1.6s var(--ease) .1s both}
@@ -974,8 +971,15 @@ html.mo .ft .wm.vis path{transform:none}
   /* hero: scroll depth */
   var hero=document.querySelector('.hero'),s=hero.querySelector('.s'),hbg=hero.querySelector('.bg');
 
-  var cmp=document.querySelectorAll('.cc');
+  /* blocks rise in step with the scroll, and settle back when scrolling up */
+  var rvs=mo?[].slice.call(document.querySelectorAll('.rv,.rv-s')).map(function(el){return {el:el,s:el.classList.contains('rv-s'),d:parseFloat(el.style.getPropertyValue('--d')||getComputedStyle(el).getPropertyValue('--d'))||0,y:0}}):[];
+  function rvMeasure(){var sy=scrollY;rvs.forEach(function(o){o.el.style.translate='none';o.el.style.scale='none'});rvs.forEach(function(o){o.y=o.el.getBoundingClientRect().top+sy});rvs.forEach(function(o){o.p=-1})}
+  rvMeasure();addEventListener("resize",rvMeasure);addEventListener('load',rvMeasure);
   function tick(t){var y=scrollY,vh=innerHeight;
+    if(rvs.length){var mx=document.documentElement.scrollHeight-vh;
+      for(var i=0;i<rvs.length;i++){var o=rvs[i],top=o.y-y+o.d*vh*.22,tmax=o.y-mx+o.d*vh*.22,full=Math.min(vh*.9,Math.max(vh*.62,tmax)),p=(vh*.98-top)/Math.max(1,vh*.98-full);p=p<0?0:p>1?1:p;
+        if(Math.abs(p-o.p)<.001)continue;o.p=p;var e=1-Math.pow(1-p,3);o.el.style.opacity=e.toFixed(3);
+        if(o.s)o.el.style.scale=(.88+.12*e).toFixed(4);else o.el.style.translate='0 '+((1-e)*110).toFixed(1)+'px'}}
     s.style.transform='translate3d(0,'+(y*.15/z())+'px,0)';
     hbg.style.transform='scale('+(1+Math.min(y,900)/5000)+')';
     /* quote words */
