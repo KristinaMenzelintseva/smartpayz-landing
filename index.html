@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartPayz — Payment Performance and Control Platform</title>
+<meta name="description" content="Design study of a landing page for a payment orchestration platform.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="f/InterTight-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/Fustat-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="f/fonts.css">
+<style>
+:root{--blue:#0060ff;--gray:#6a7681;--line:#2a2f34;--card:#121212;--ink:#1b1b1b;
+  --disp:'Inter Tight',system-ui,sans-serif;--sans:'Fustat',system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#000;color:#fff;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font:500 17.5px/24.5px var(--sans);letter-spacing:-.03em;overflow-x:hidden;background:#000}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter-spacing:inherit}
+.page{width:1691px;position:relative}
+.disp{font:500 56px/56px var(--disp);letter-spacing:-2px}
+.lbl{font:500 18.67px/24.3px var(--sans);letter-spacing:-.03em;color:var(--blue)}
+.dim{color:#ffffff80}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:57px;padding:0 21.9px;border-radius:4px;font:500 17.5px/1 var(--sans);letter-spacing:-.03em;white-space:nowrap;position:relative;overflow:hidden;isolation:isolate;transition:transform .4s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;transform:translateY(101%);transition:transform .5s var(--ease)}
+.btn.b{background:var(--blue);color:#fff}.btn.b::before{background:#fff}.btn.b:hover{color:#000}
+.btn.w{background:#fff;color:#000}.btn.w::before{background:var(--blue)}.btn.w:hover{color:#fff}
+.btn.d{background:var(--ink);color:#fff}.btn.d::before{background:var(--blue)}
+.btn:hover::before{transform:none}.btn span{transition:color .3s}
+.btn:active{transform:scale(.97)}
+.sq{position:absolute;width:9px;height:9px;background:#fff}
+
+/* header */
+.hdr{position:fixed;top:12px;left:50%;z-index:50;width:1200px;height:72px;translate:-50% 0;display:flex;align-items:center;justify-content:space-between;padding:0 5px 0 14px;background:#1b1b1bd9;border-radius:8px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);transition:translate .6s var(--ease),background-color .4s}
+.hdr.hide{translate:-50% -120px}
+.hdr .logo img{width:192px;height:37px}
+.hdr nav{display:flex;align-items:center;gap:12px}
+.hdr nav a:not(.btn){display:flex;align-items:center;height:62px;padding:0 15px;font:500 16px/21.9px var(--sans);letter-spacing:-.02em;position:relative}
+.hdr nav a:not(.btn)::after{content:"";position:absolute;left:15px;right:15px;bottom:16px;height:1px;background:#fff;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.hdr nav a:not(.btn):hover::after,.hdr nav a.on::after{transform:scaleX(1);transform-origin:left}
+.hdr .btn{height:62px;font-size:17.5px}
+.burger{display:none}
+
+/* hero */
+.hero{position:relative;height:843px;overflow:hidden;background:#000}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 0;will-change:transform}
+.hero .lines{position:absolute;inset:0;pointer-events:none}
+.hero .s{position:absolute;left:50%;top:50%;width:431.5px;margin:-206.5px 0 0 -215.75px;will-change:transform}
+.hero .s img{width:100%;filter:drop-shadow(0 30px 80px #0060ff55)}
+.hero h1{position:absolute;left:50%;top:342px;width:933px;margin-left:-466.5px;text-align:center;font:500 88px/80px var(--disp);letter-spacing:-2px;color:#f3f3f3;z-index:2}
+.hero h1 .ln{display:block;overflow:hidden;padding:.08em 0;margin:-.08em 0}
+.hero h1 .ln>span{display:block}
+
+/* stats */
+.stats{display:flex}
+.st{position:relative;width:423px;height:233px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.st:first-child{width:423px}.st:nth-child(2){width:423px}.st:nth-child(3){width:422px}.st:nth-child(4){width:423px}
+.st.blue{background:var(--blue)}.st.blk{background:#000}.st.gry{background:var(--gray);color:#000}.st.wht{background:#fff;color:#000}
+.st .sq{right:29px}.st .sq.t{top:28px}.st .sq.b{bottom:28px}.st.gry .sq,.st.wht .sq{background:#000}
+.st .num{display:flex;font:500 56px/64px var(--disp);letter-spacing:-2px;height:64px;overflow:hidden}
+.st .num .d{display:block;height:64px;overflow:hidden;flex:none}
+.st .num .d>span{display:flex;flex-direction:column;transition:transform 1.8s var(--ease)}
+.st .num .d>span i{font-style:normal;height:64px;display:block}
+.st .cap{font:500 18.67px/24.3px var(--sans);letter-spacing:-.03em}
+.st::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,#ffffff22 50%,transparent 60%);transform:translateX(-100%);transition:transform 1s var(--ease);pointer-events:none}
+.st:hover::after{transform:translateX(100%)}
+
+/* section divider */
+.div{position:relative;height:11px;overflow:hidden}
+.div::before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:#ffffff1f}
+.div i{position:absolute;top:2px;width:7px;height:7px;background:var(--blue);margin-left:-3.5px}
+html.mo .div i{animation:blink 2.4s steps(1) infinite}
+@keyframes blink{50%{opacity:.25}}
+.div::after{content:"";position:absolute;top:5px;left:0;height:1px;width:220px;background:linear-gradient(90deg,transparent,#0060ff,transparent);transform:translateX(-220px);opacity:0}
+html.mo .div.vis::after{animation:sweep 2.6s var(--ease) .2s both}
+@keyframes sweep{0%{opacity:1;transform:translateX(-220px)}100%{opacity:1;transform:translateX(1691px)}}
+
+.head{display:flex;padding:0 56px}
+.head .l{width:790px;flex:none}.head .r{width:790px}
+
+/* about */
+.about{padding:140px 0 80px}
+.about .head{margin-top:99px}
+.about .head .r{padding-left:11px;width:674px}
+.cards{display:flex;gap:24px;padding:0 56px;margin-top:101px}
+.card{width:377px;display:flex;flex-direction:column;gap:9.33px}
+.card .ch{height:44px;background:#1f1f1f;border-radius:3px;display:flex;align-items:center;gap:9.33px;padding:4.67px}
+.card .ch b{width:35px;height:35px;border-radius:3px;background:var(--blue);display:grid;place-items:center;font:500 14px/16.8px var(--sans);letter-spacing:-.02em}
+.card .ch span{font:500 18px/21px var(--sans)}
+.card .cb{border:1px solid var(--line);border-radius:3px;overflow:hidden;transition:border-color .4s}
+.card .cb p{height:163px;padding:18.67px;padding-top:70px;font-size:17.5px;line-height:24.5px}
+.card .cb .im{height:247px;border-top:1px solid var(--line);overflow:hidden}
+.card .cb .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.card:hover .cb{border-color:#0060ff88}.card:hover .cb .im img{transform:scale(1.06) translateY(-6px)}
+
+/* quiz */
+.quiz{padding:80px 0 0;position:relative}
+.quiz h2{text-align:center}
+.quiz .sub{width:624px;margin:32px auto 0;text-align:center;font:500 21px/25.2px var(--sans);color:#ffffff80}
+.qz{position:relative;height:571px;margin:100px 56px 0}
+.qz .col{position:absolute;top:59px;width:500px}
+.qz .col.l{left:0}.qz .col.r{right:0}
+.q{padding:44px 24px;border-bottom:1px solid #ffffff30;position:relative}
+.q+.q{border-bottom:0}
+.q p{font-size:17.5px;line-height:24.5px;min-height:50px}
+.q .yn{display:flex;gap:11px;margin-top:32px}
+.q .yn button{height:32px;padding:0 13px;border:1px solid #ffffffcc;border-radius:2px;font:500 21px/30px var(--sans);transition:background-color .3s,border-color .3s,transform .3s var(--ease)}
+.q .yn button.on{background:var(--blue);border-color:var(--blue)}
+.q .yn button:hover{transform:translateY(-2px)}
+.q .yn button:active{transform:scale(.94)}
+.q .res{position:absolute;left:24px;bottom:14px;font-size:14px;line-height:18px;color:#ffffff80;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s var(--ease)}
+.q.done .res{opacity:1;transform:none}
+.qz .ill{position:absolute;left:503px;top:0;width:538px}
+.qz .ill img{width:100%;will-change:transform}
+.qscore{position:absolute;left:50%;bottom:-6px;translate:-50% 0;font-size:16px;color:#ffffff99;opacity:0;transition:opacity .5s}
+.qscore.on{opacity:1}
+.qscore b{color:#fff;font-weight:500}
+.quiz .div{margin-top:132px}
+
+/* platform */
+.plat{padding:140px 56px 80px}
+.panels{display:flex;height:760px}
+.pt{position:relative;width:790px;background:var(--blue);display:flex;flex-direction:column;justify-content:space-between;padding:24px;overflow:hidden}
+.pt .row{display:flex;justify-content:space-between;align-items:center;font:500 18.67px/24.3px var(--sans);position:relative;z-index:1}
+.pt .row .p{font:400 24px/24px var(--sans);letter-spacing:0}
+.pt .words{position:absolute;left:0;right:0;top:50%;height:60px;margin-top:-28px;text-align:center;overflow:hidden}
+.pt .words span{position:absolute;left:0;right:0;top:0;transition:transform .9s var(--ease),opacity .9s}
+.pt .words span.in{transform:none;opacity:1}
+.pt .words span.up{transform:translateY(-70px);opacity:0}
+.pt .words span.dn{transform:translateY(70px);opacity:0}
+.prog{display:flex;align-items:center;gap:7px;height:23px;padding:0 12px;background:#ffffff26;border-radius:2px;cursor:pointer}
+.prog i{display:block;width:3px;height:3px;background:#fff;transition:width .6s var(--ease)}
+.prog i.on{width:44px;position:relative;background:#ffffff59}
+.prog i.on::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:0;transform:scaleX(0)}
+.prog i.on.run::after{animation:fill 3.6s linear forwards}
+@keyframes fill{to{transform:none}}
+.pt::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 400px at var(--mx,50%) var(--my,50%),#ffffff26,transparent 70%);opacity:0;transition:opacity .5s}
+.pt:hover::before{opacity:1}
+.pv{width:790px;overflow:hidden;border:1px solid var(--line);border-left:0;position:relative}
+.pv img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.plat .div{margin:80px -56px 0}
+
+/* comparison */
+.cmp{padding:0 0 120px}
+.cmp .head{margin-top:40px}
+.ccards{display:flex;gap:20px;padding:0 56px;margin-top:100px;align-items:stretch}
+.cc{width:780px;background:var(--card);border-radius:3px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.cc .hd{display:flex;align-items:center;gap:12px;padding-bottom:6px}
+.cc .hd b{width:28px;height:35px;border-radius:3px;background:var(--blue);display:grid;place-items:center;font:500 14px/21px var(--sans);letter-spacing:0}
+.cc .hd span{font:500 18px/22px var(--sans)}
+.cc .md{height:300px;border:1px solid var(--line);background:#000;overflow:hidden;position:relative}
+.cc .md img{width:100%;height:100%;object-fit:cover}
+.cc .rw{display:flex;gap:18px;padding:24px 28px 24px 24px;background:#000;border:1px solid var(--line);flex:1;transition:background-color .4s,border-color .4s}
+.cc .rw i{flex:none;width:14px;height:14px;margin-top:5px;background:var(--gray)}
+.cc.w .rw i{background:var(--blue)}
+.cc .rw h4{font:500 21px/27px var(--sans);letter-spacing:-.03em}
+.cc .rw p{margin-top:6px;font-size:17.5px;line-height:24px;color:#ffffff80}
+.cc.w .rw:hover{background:#0060ff14;border-color:#0060ff66}
+.cc.o .rw:hover{background:#ffffff08}
+.cc .ac{display:flex;gap:6px;padding-top:2px}
+.cc .ac a{height:60px;border-radius:3px;background:var(--blue);display:flex;align-items:center;font:500 18.67px/24px var(--sans);transition:background-color .3s}
+.cc .ac a:first-child{flex:1;justify-content:flex-end;padding:0 24px}
+.cc .ac a:last-child{width:60px;justify-content:center;font-size:21px}
+.cc .ac a:last-child span{transition:transform .4s var(--ease)}
+.cc .ac:hover a{background:#1a70ff}.cc .ac:hover a:last-child span{transform:translateX(5px)}
+.ic{position:absolute;left:50%;top:50%;width:132px;height:132px;margin:-66px 0 0 -66px}
+
+/* integrations */
+.integ{padding:0 56px 120px}
+.integ .div{margin:0 -56px}
+.integ .hd{text-align:center;margin-top:109px}
+.integ h2{margin-top:28px}
+.board{margin-top:60px;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.tile{position:relative;height:150px;display:grid;place-items:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font:500 24px/30px var(--sans);color:#ffffffe6;overflow:hidden;isolation:isolate;cursor:default;transition:color .35s}
+.tile::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--blue);transform:scaleY(0);transform-origin:bottom;transition:transform .45s var(--ease)}
+.tile:hover::before{transform:none}
+.tile .sq{top:12px;right:12px;width:7px;height:7px;background:var(--gray);transition:background-color .3s,transform .45s var(--ease)}
+.tile:hover .sq{background:#fff;transform:rotate(90deg)}
+.tile.b{background:var(--blue);color:#fff}.tile.b .sq{background:#fff}
+.tile.g{background:var(--gray);color:#000}.tile.g .sq{background:#000}
+.tile.w{background:#fff;color:#000}.tile.w .sq{background:#000}
+.tile.g:hover,.tile.w:hover{color:#fff}
+.integ .cta{display:flex;justify-content:center;margin-top:60px}
+
+/* story */
+.story .head{margin-top:139px}
+.story .r h2{margin-bottom:40px}
+.story .r p{width:560px;font:500 21px/27px var(--sans);color:#ffffff80}
+.story .bt{display:flex;gap:8px;margin-top:40px}
+.story .div.mid{margin-top:140px}
+.tiles{display:flex;margin-top:99px}
+.au{position:relative;width:423px;height:420px;background:var(--blue);padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+.au .qm{font:500 120px/96px var(--sans);letter-spacing:-2px;height:60px}
+.au .nm{font:500 18.67px/24px var(--sans)}.au .rl{font:500 18.67px/24px var(--sans);color:#ffffff99;margin-top:4px}
+.au .sq.t{top:28px;right:28px}.au .sq.b{bottom:28px;right:28px}
+.qt{width:1268px;height:420px;padding:28px 120px 28px 28px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.qt blockquote{font:500 32px/40px var(--sans);letter-spacing:-.03em}
+.qt blockquote .w{opacity:.18;transition:opacity .5s}
+.qt blockquote .w.on{opacity:1}
+.qt p{width:640px;font:500 18.67px/24px var(--sans);color:#ffffff80}
+
+/* orchestration */
+.orch{padding:140px 0}
+.orch .r h2{margin-bottom:40px}
+.orch ul{list-style:none;display:flex;gap:32px}
+.orch li{display:flex;align-items:center;gap:10px;font:500 21px/27px var(--sans)}
+.orch li::before{content:"";width:7px;height:7px;background:var(--blue);transition:transform .5s var(--ease)}
+.orch li:hover::before{transform:rotate(90deg) scale(1.4)}
+.orch .bt{display:flex;gap:8px;margin-top:40px}
+
+/* cta */
+.cta2{position:relative;height:797px;overflow:hidden;display:grid;place-items:center;text-align:center}
+.cta2 .bg{position:absolute;left:0;top:-46px;width:100%;height:843px;object-fit:cover}
+.cta2::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 50%,#000 30%,transparent 80%);pointer-events:none}
+.cta2 .in{position:relative;z-index:1;width:1240px;display:flex;flex-direction:column;align-items:center;gap:32px}
+.cta2 h2{margin-top:-4px}
+.cta2 p{font:500 21px/27px var(--sans)}
+.cta2 .bt{display:flex;gap:8px}
+
+/* footer */
+.ft{background:var(--blue);padding:64px 56px 32px;overflow:hidden}
+.ft .top{display:flex}
+.ft .brand{width:790px}
+.ft .brand img{width:268px;height:51px}
+.ft .brand p{margin-top:20px;font:500 21px/27px var(--sans);color:#ffffff99}
+.ft .cols{display:flex}
+.ft .cols div{display:flex;flex-direction:column;gap:6px;font:500 21px/27px var(--sans)}
+.ft .cols div:nth-child(1){width:263px}.ft .cols div:nth-child(2){width:263px}
+.ft .cols h5{font:inherit;color:#ffffff80;margin-bottom:16px}
+.ft .cols a{width:fit-content;background:linear-gradient(#fff,#fff) 0 100%/0 1px no-repeat;transition:background-size .45s var(--ease)}
+.ft .cols a:hover{background-size:100% 1px}
+.ft .bot{display:flex;margin-top:200px;padding-top:24px;border-top:1px solid #ffffff4d;font:500 16px/22px var(--sans);color:#ffffffb3}
+.ft .bot span:first-child{width:790px}
+.ft .wm{margin-top:60px;width:1579px;height:249px}
+.ft .wm svg{width:100%;height:100%;overflow:visible}
+.ft .wm path{transform-box:fill-box;transform-origin:50% 100%}
+.disc{background:var(--blue);padding:0 24px 22px;text-align:center;font:400 12px/16px var(--sans);color:#ffffff88;letter-spacing:0}
+
+/* reveal */
+html.mo .rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+html.mo .rv.vis{opacity:1;transform:none}
+html.mo .rv-s{opacity:0;transform:scale(.94);transition:opacity 1.1s var(--ease),transform 1.3s var(--ease);transition-delay:var(--d,0s)}
+html.mo .rv-s.vis{opacity:1;transform:none}
+html.mo .hero h1 .ln>span{animation:lineUp 1.2s var(--ease) both;animation-delay:var(--d)}
+@keyframes lineUp{from{transform:translateY(110%)}}
+html.mo .hero .s{animation:sIn 1.6s var(--ease) .1s both}
+@keyframes sIn{from{opacity:0;scale:.7;rotate:-12deg}}
+html.mo .hdr{animation:hdrIn 1s var(--ease) .3s both}
+@keyframes hdrIn{from{opacity:0;translate:-50% -30px}}
+html.mo .ft .wm path{transform:translateY(110%);transition:transform 1.2s var(--ease);transition-delay:calc(var(--i)*.05s)}
+html.mo .ft .wm.vis path{transform:none}
+html.mo .qz .ill img{animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+
+/* fluid layout below 1100 */
+@media (max-width:1099px){
+  .page{width:auto}
+  .hdr{width:auto;left:12px;right:12px;translate:none;height:60px;padding:0 6px 0 12px}
+  .hdr.hide{translate:0 -100px}
+  html.mo .hdr{animation:none}
+  .hdr .logo img{width:150px;height:auto}
+  .hdr nav{position:fixed;left:12px;right:12px;top:80px;flex-direction:column;align-items:stretch;gap:0;padding:12px;background:#1b1b1bf2;border-radius:8px;opacity:0;pointer-events:none;transform:translateY(-10px);transition:opacity .3s,transform .4s var(--ease)}
+  .hdr.open nav{opacity:1;pointer-events:auto;transform:none}
+  .hdr nav a:not(.btn){height:48px}
+  .hdr nav .btn{height:52px;margin-top:8px}
+  .burger{display:grid;place-items:center;width:48px;height:48px}
+  .burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;background:#fff;position:relative;transition:transform .3s}
+  .burger span::before,.burger span::after{content:"";position:absolute;left:0}
+  .burger span::before{top:-6px}.burger span::after{top:6px}
+  .hdr.open .burger span{background:transparent}.hdr.open .burger span::before{transform:translateY(6px) rotate(45deg)}.hdr.open .burger span::after{transform:translateY(-6px) rotate(-45deg)}
+  .hero{height:auto;min-height:620px;display:grid;place-items:center;padding:120px 20px 80px}
+  .hero .s{width:280px;margin:-140px 0 0 -140px}
+  .hero h1{position:relative;left:auto;top:auto;width:auto;margin:0;font-size:46px;line-height:46px;letter-spacing:-1.5px}
+  .stats{flex-wrap:wrap}
+  .st,.st:nth-child(n){width:50%;height:180px;padding:20px}
+  .st .sq{right:20px}.st .sq.t{top:20px}.st .sq.b{bottom:20px}
+  .st .num{font-size:32px;line-height:40px;height:40px;letter-spacing:-1px}.st .num .d{height:40px}.st .num .d>span i{height:40px}
+  .st .cap{font-size:15px;line-height:20px}
+  .disp{font-size:34px;line-height:38px;letter-spacing:-1px}
+  .head{flex-direction:column;gap:16px;padding:0 20px}
+  .head .l,.head .r{width:auto!important;padding-left:0!important}
+  .about{padding:80px 0 40px}.about .head{margin-top:56px}
+  .cards{flex-direction:column;padding:0 20px;margin-top:48px;gap:28px}
+  .card{width:auto}.card .cb p{height:auto;padding-top:24px}.card .cb .im{height:auto;aspect-ratio:375/247}
+  .quiz{padding-top:40px}.quiz h2{padding:0 20px}.quiz .sub{width:auto;padding:0 20px;font-size:17px;line-height:22px}
+  .qz{height:auto;margin:40px 20px 0;display:flex;flex-direction:column}
+  .qz .col{position:static;width:auto}
+  .qz .ill{position:relative;left:auto;width:min(420px,90%);margin:0 auto;order:-1}
+  .q{padding:28px 0}.q+.q{border-bottom:1px solid #ffffff30}
+  .q .res{left:0;bottom:6px}
+  .qscore{position:static;translate:none;text-align:center;margin-top:20px}
+  .quiz .div{margin-top:60px}
+  .plat{padding:40px 20px}
+  .panels{flex-direction:column;height:auto}
+  .pt{width:auto;height:420px}.pv{width:auto;border-left:1px solid var(--line);border-top:0}
+  .plat .div{margin:40px -20px 0}
+  .cmp{padding-bottom:60px}.cmp .head{margin-top:60px}
+  .ccards{flex-direction:column;padding:0 20px;margin-top:40px}
+  .cc{width:auto}.cc .md{height:auto;aspect-ratio:756/300}
+  .cc .rw{padding:18px}
+  .cc .rw h4{font-size:18px;line-height:24px}.cc .rw p{font-size:15px;line-height:21px}
+  .integ{padding:0 20px 60px}.integ .div{margin:0 -20px}.integ .hd{margin-top:60px}
+  .board{grid-template-columns:repeat(2,1fr);margin-top:40px}
+  .tile{height:100px;font-size:18px}
+  .story .head{margin-top:60px}.story .r p{width:auto;font-size:17px;line-height:23px}
+  .story .bt,.orch .bt,.cta2 .bt{flex-wrap:wrap}
+  .story .div.mid{margin-top:60px}
+  .tiles{flex-direction:column;margin-top:40px}
+  .au{width:auto;height:260px}
+  .qt{width:auto;height:auto;padding:28px 20px;gap:32px}
+  .qt blockquote{font-size:22px;line-height:29px}.qt p{width:auto;font-size:16px;line-height:22px}
+  .orch{padding:80px 0}.orch ul{flex-direction:column;gap:12px}.orch li{font-size:18px}
+  .cta2{height:auto;padding:120px 20px}.cta2 .bg{height:100%;top:0}
+  .cta2 .in{width:auto;gap:24px}.cta2 p{font-size:17px}
+  .ft{padding:48px 20px 24px}
+  .ft .top{flex-direction:column;gap:40px}.ft .brand{width:auto}.ft .brand img{width:200px;height:auto}
+  .ft .cols{flex-wrap:wrap;gap:32px}.ft .cols div:nth-child(n){width:auto;font-size:18px;line-height:24px}
+  .ft .bot{flex-direction:column;gap:8px;margin-top:60px;font-size:13px;line-height:18px}.ft .bot span:first-child{width:auto}
+  .ft .wm{width:100%;height:auto;margin-top:40px}.ft .wm svg{height:auto}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mo')</script>
+</head>
+<body>
+<div class="page" id="top">
+
+<header class="hdr" id="hdr">
+  <a class="logo" href="#top" aria-label="SmartPayz home"><img src="a/logo.svg" alt="SmartPayz" width="192" height="37"></a>
+  <nav aria-label="Primary">
+    <a href="#top">Home</a>
+    <a href="#product">Product</a>
+    <a href="#why">Why Choose Us</a>
+    <a href="#about">About</a>
+    <a class="btn b" href="#start"><span>Request a Demo</span></a>
+  </nav>
+  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+</header>
+
+<!-- hero -->
+<section class="hero">
+  <img class="bg" src="a/hero_bg.webp" alt="" width="1691" height="843" fetchpriority="high">
+  <canvas class="lines" aria-hidden="true"></canvas>
+  <div class="s"><img src="a/hero_s.svg" alt="" width="432" height="413"></div>
+  <h1><span class="ln"><span style="--d:.35s">Payment Performance</span></span><span class="ln"><span style="--d:.5s">and Control Platform</span></span></h1>
+</section>
+
+<!-- stats -->
+<section class="stats" aria-label="Key figures">
+  <div class="st blue"><div class="num" data-v="Up to 30%"></div><div class="cap">Revenue Recovered</div><i class="sq t"></i><i class="sq b"></i></div>
+  <div class="st blk"><div class="num" data-v="100+"></div><div class="cap">Providers Connected</div><i class="sq t"></i><i class="sq b"></i></div>
+  <div class="st gry"><div class="num" data-v="500+"></div><div class="cap">Payment Methods</div><i class="sq t"></i><i class="sq b"></i></div>
+  <div class="st wht"><div class="num" data-v="99.99%"></div><div class="cap">Platform Uptime</div><i class="sq t"></i><i class="sq b"></i></div>
+</section>
+
+<!-- about -->
+<section class="about" id="product">
+  <div class="div"><i style="left:845.5px"></i></div>
+  <div class="head">
+    <div class="l"><p class="lbl rv">About Smartpayz</p></div>
+    <div class="r"><h2 class="disp rv" style="--d:.08s">Most companies don't have a payment issue</h2></div>
+  </div>
+  <div class="cards">
+    <article class="card rv" style="--d:0s"><div class="ch"><b>01</b><span>Full Control</span></div><div class="cb"><p>Configure routing logic, toggle providers, adjust flows – instantly. No dev team required. No waiting.</p><div class="im"><img src="a/card1.webp" alt="" loading="lazy" width="375" height="247"></div></div></article>
+    <article class="card rv" style="--d:.08s"><div class="ch"><b>02</b><span>Performance Optimization</span></div><div class="cb"><p>Smart routing, cascading logic, and real-time decisioning combine to maximize every transaction.</p><div class="im"><img src="a/card2.webp" alt="" loading="lazy" width="375" height="247"></div></div></article>
+    <article class="card rv" style="--d:.16s"><div class="ch"><b>03</b><span>Complete Visibility</span></div><div class="cb"><p>Full transaction logs, player level insight, and fast issue identification. See everything. Fix anything.</p><div class="im"><img src="a/card3.webp" alt="" loading="lazy" width="375" height="247"></div></div></article>
+    <article class="card rv" style="--d:.24s"><div class="ch"><b>04</b><span>User-Centric Experience</span></div><div class="cb"><p>Personalized payment flow, reduced friction, and a Dynamic Virtual Cashier that puts the end user first.</p><div class="im"><img src="a/card4.webp" alt="" loading="lazy" width="375" height="247"></div></div></article>
+  </div>
+</section>
+
+<!-- quiz -->
+<section class="quiz">
+  <h2 class="disp rv">Is your payment stack<br>holding you back?</h2>
+  <p class="sub rv" style="--d:.08s">Answer 4 quick questions to find out where SmartPayz makes the difference.</p>
+  <div class="qz">
+    <div class="col l">
+      <div class="q rv"><p>If your primary PSP goes down at 11PM on a Friday, do you have automated cascading fallbacks to keep transactions flowing?</p><div class="yn"><button class="on" aria-pressed="true">No</button><button aria-pressed="false">Yes</button></div><span class="res">SmartPayz reroutes in real time, at any hour.</span></div>
+      <div class="q rv" style="--d:.1s"><p>Is changing a routing rule or adding a new provider something your team can do without involving developers or waiting weeks?</p><div class="yn"><button class="on" aria-pressed="true">No</button><button aria-pressed="false">Yes</button></div><span class="res">With SmartPayz it is a self-service change.</span></div>
+    </div>
+    <div class="ill rv-s" style="--d:.1s"><img src="a/quiz.webp" alt="" loading="lazy" width="538" height="572"></div>
+    <div class="col r">
+      <div class="q rv" style="--d:.05s"><p>Do you have full visibility into exactly why a transaction fails, in real time?</p><div class="yn"><button class="on" aria-pressed="true">No</button><button aria-pressed="false">Yes</button></div><span class="res">SmartPayz logs every decline with full context.</span></div>
+      <div class="q rv" style="--d:.15s"><p>Are you able to instantly configure market-specific payment flows that respect local player preferences?</p><div class="yn"><button class="on" aria-pressed="true">No</button><button aria-pressed="false">Yes</button></div><span class="res">Configure UX and logic per market in SmartPayz.</span></div>
+    </div>
+    <p class="qscore" aria-live="polite"></p>
+  </div>
+  <div class="div"><i style="left:363.5px"></i><i style="left:1328.5px"></i></div>
+</section>
+
+<!-- platform -->
+<section class="plat">
+  <div class="panels rv">
+    <div class="pt">
+      <div class="row"><span class="p">+</span><span>The Payment Stack</span><span class="p">+</span></div>
+      <h2 class="disp words" aria-live="polite"><span class="in">One platform</span><span class="dn">Full control</span><span class="dn">Smart routing</span><span class="dn">Complete visibility</span><span class="dn">Native cashier</span></h2>
+      <div class="row"><span class="p">+</span><button class="prog" aria-label="Next"><i class="on"></i><i></i><i></i><i></i><i></i></button><span class="p">+</span></div>
+    </div>
+    <div class="pv"><img src="a/platform.webp" alt="" loading="lazy" width="790" height="760"></div>
+  </div>
+  <div class="div"><i style="left:363.5px"></i><i style="left:1328.5px"></i></div>
+</section>
+
+<!-- comparison -->
+<section class="cmp" id="why">
+  <div class="head">
+    <div class="l"><p class="lbl rv">Why Choose Us</p></div>
+    <div class="r"><h2 class="disp rv" style="--d:.08s">Fix the flow.<br>Improve the outcome.</h2></div>
+  </div>
+  <div class="ccards">
+    <article class="cc o rv">
+      <div class="hd"><b>01</b><span>Without SmartPayz</span></div>
+      <div class="md"><img src="a/cmp1.webp" alt="" loading="lazy" width="756" height="300"></div>
+      <div class="rw"><i></i><div><h4>Single point of failure</h4><p>When your PSP goes down, transactions stop. You wait for a callback while revenue leaks away.</p></div></div>
+      <div class="rw"><i></i><div><h4>Dev dependency</h4><p>Every routing change needs a Jira ticket. Expect a six-week sprint before anything goes live.</p></div></div>
+      <div class="rw"><i></i><div><h4>Black box: just “Declined”</h4><p>No context, no detail. Every failed transaction is revenue leaking silently.</p></div></div>
+      <div class="rw"><i></i><div><h4>One generic flow for all</h4><p>A single template stretched across every market, ignoring local player preferences and needs.</p></div></div>
+      <div class="rw"><i></i><div><h4>Guessing from lagging data</h4><p>You never quite know what players see. Friction builds silently, hurting retention and deposits.</p></div></div>
+      <div class="ac"><a href="#start">Request a Demo</a><a href="#start" aria-label="Request a Demo"><span>→</span></a></div>
+    </article>
+    <article class="cc w rv" style="--d:.1s">
+      <div class="hd"><b>02</b><span>With SmartPayz</span></div>
+      <div class="md"><img src="a/cmp2.webp" alt="" loading="lazy" width="756" height="300"></div>
+      <div class="rw"><i></i><div><h4>Automated cascading fallbacks</h4><p>Smart routing and real-time decisioning keep transactions flowing – automatically, at any hour.</p></div></div>
+      <div class="rw"><i></i><div><h4>Instant self-service control</h4><p>Configure routing logic, toggle providers, and adjust flows instantly. No dev team required.</p></div></div>
+      <div class="rw"><i></i><div><h4>Complete real-time visibility</h4><p>Full transaction logs, player-level insight, and fast issue identification. See everything. Fix anything.</p></div></div>
+      <div class="rw"><i></i><div><h4>Market-native configuration</h4><p>Configure front-end UX and back-end logic per market – every region feels truly native.</p></div></div>
+      <div class="rw"><i></i><div><h4>Dynamic Virtual Cashier</h4><p>Preview, test, and fine-tune the exact cashier experience each player sees – live, at any time.</p></div></div>
+      <div class="ac"><a href="#start">Get Started Today</a><a href="#start" aria-label="Get Started Today"><span>→</span></a></div>
+    </article>
+  </div>
+</section>
+
+<!-- integrations -->
+<section class="integ">
+  <div class="div"><i style="left:363.5px"></i><i style="left:1328.5px"></i></div>
+  <div class="hd">
+    <p class="lbl rv">Integrations</p>
+    <h2 class="disp rv" style="--d:.08s">Integrated with 500+ global<br>and local payment methods.</h2>
+  </div>
+  <div class="board rv">
+    <div class="tile b">Visa<i class="sq"></i></div><div class="tile">Mastercard<i class="sq"></i></div><div class="tile">Apple Pay<i class="sq"></i></div><div class="tile">Google Pay<i class="sq"></i></div><div class="tile">Pix<i class="sq"></i></div>
+    <div class="tile">Skrill<i class="sq"></i></div><div class="tile">Neteller<i class="sq"></i></div><div class="tile">Interac<i class="sq"></i></div><div class="tile g">iDEAL / Wero<i class="sq"></i></div><div class="tile">Open Banking<i class="sq"></i></div>
+    <div class="tile">BLIK<i class="sq"></i></div><div class="tile">Paysafecard<i class="sq"></i></div><div class="tile">EPS<i class="sq"></i></div><div class="tile">MiFinity<i class="sq"></i></div><div class="tile w">Crypto<i class="sq"></i></div>
+  </div>
+  <div class="cta rv"><a class="btn b" href="#start"><span>Request a Demo →</span></a></div>
+</section>
+
+<!-- story -->
+<section class="story" id="about">
+  <div class="div"><i style="left:363.5px"></i><i style="left:1328.5px"></i></div>
+  <div class="head">
+    <div class="l"><p class="lbl rv">Why We Built It?</p></div>
+    <div class="r">
+      <h2 class="disp rv" style="--d:.08s">SmartPayz wasn't built in a lab</h2>
+      <p class="rv" style="--d:.14s">It was built by payments professionals who managed these same challenges every day – low conversion, fragmented providers, zero control – and decided to fix them.</p>
+      <div class="bt rv" style="--d:.2s"><a class="btn b" href="#about"><span>See the full story</span></a><a class="btn w" href="#start"><span>Request a Demo</span></a></div>
+    </div>
+  </div>
+  <div class="div mid"><i style="left:363.5px"></i><i style="left:1328.5px"></i></div>
+  <div class="tiles">
+    <div class="au rv"><div class="qm">“</div><div><p class="nm">Anca Gania</p><p class="rl">CEO, SmartPayz</p></div><i class="sq t"></i><i class="sq b"></i></div>
+    <div class="qt">
+      <blockquote class="qtxt">We know where payments break in business. We've lived it. That's why every feature in SmartPayz is designed around real operational issues. We were tired and frustrated of the existing limitations. We stopped asking for a better platform and started building one.</blockquote>
+      <p class="rv">Our mission: remove friction so businesses can grow without limits by providing the “smarter way” to handle the entire payment ecosystem.</p>
+    </div>
+  </div>
+</section>
+
+<!-- orchestration -->
+<section class="orch">
+  <div class="head">
+    <div class="l"><p class="lbl rv">Orchestration Layer</p></div>
+    <div class="r">
+      <h2 class="disp rv" style="--d:.08s">SmartPayz replaces fragmented, rigid payment setups with a single orchestration layer.</h2>
+      <ul class="rv" style="--d:.14s"><li>Fully configurable</li><li>Fully transparent</li><li>Built for performance</li></ul>
+      <div class="bt rv" style="--d:.2s"><a class="btn b" href="#product"><span>Learn More</span></a><a class="btn d" href="#start"><span>Request a Demo</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- cta -->
+<section class="cta2" id="start">
+  <img class="bg" src="a/cta_bg.webp" alt="" loading="lazy" width="1691" height="797">
+  <div class="in">
+    <p class="lbl rv">Get Started</p>
+    <h2 class="disp rv" style="--d:.08s">Stop Adapting to Limitations.<br>Start Controlling Your Revenue.</h2>
+    <p class="rv" style="--d:.14s">Your payment flow should work as hard as your acquisition strategy.</p>
+    <div class="bt rv" style="--d:.2s"><a class="btn b" href="mailto:hello@smartpayz.com"><span>Get Started Today</span></a><a class="btn w" href="mailto:hello@smartpayz.com?subject=Meeting"><span>Book a Meeting</span></a></div>
+  </div>
+</section>
+
+<!-- footer -->
+<footer class="ft">
+  <div class="top">
+    <div class="brand"><img src="a/logo_w.svg" alt="SmartPayz" width="268" height="51"><p>Payments. Simplified. Amplified.</p></div>
+    <div class="cols">
+      <div><h5>Company</h5><a href="#top">Home</a><a href="#product">Product</a><a href="#why">Why Choose Us</a><a href="#about">About</a></div>
+      <div><h5>Get in touch</h5><a href="mailto:hello@smartpayz.com">hello@smartpayz.com</a><a href="#top">LinkedIn</a><a href="#start">Request a Demo</a></div>
+      <div><h5>Legal</h5><a href="#top">Privacy Policy</a></div>
+    </div>
+  </div>
+  <div class="bot"><span>SmartPayz does not handle clients' funds nor provide transaction processing services.</span><span>© 2026 SmartPayz. All rights reserved.</span></div>
+  <div class="wm" aria-hidden="true"><svg viewBox="0 0 1579 249" fill="none" xmlns="http://www.w3.org/2000/svg"><path style="--i:0" d="M118.194 94.9661C127.579 94.9661 136.578 97.2247 144.457 101.157L177.225 35.9902H59.0304C26.3291 35.9902 0 62.3892 0 94.82C0 117.884 13.3178 137.8 32.688 147.458L59.0171 95.1255C79.2938 94.82 98.664 94.82 118.194 94.9794" fill-rule="evenodd" clip-rule="evenodd" fill="white"/><path style="--i:1" d="M144.457 101.146L118.048 153.479C97.7708 153.785 78.4006 153.785 59.0304 153.626C49.6453 153.626 40.5668 151.367 32.7014 147.434L0 212.615H118.194C150.882 212.615 177.211 186.216 177.211 153.785C177.211 130.707 163.973 110.805 144.443 101.146" fill-rule="evenodd" clip-rule="evenodd" fill="white"/><path style="--i:2" d="M319.273 94.9409C309.268 86.0999 298.103 82.9603 284.645 82.9603C268.062 82.9603 259.191 87.8078 259.191 96.3726C259.191 104.937 267.482 109.785 285.225 110.915C311.561 112.623 345.03 118.325 345.03 153.689C345.03 177.349 324.994 197.593 284.948 197.593C262.921 197.593 240.592 194.177 220.278 173.933L237.441 150.273C247.447 160.822 270.053 168.809 285.779 168.809C298.935 169.085 310.957 162.53 310.957 152.835C310.957 143.717 302.942 139.724 283.209 138.87C256.897 136.886 225.42 127.743 225.42 97.5279C225.42 67.3126 258.888 55.9097 284.368 55.9097C306.118 55.9097 322.701 59.9032 338.729 73.5918L319.273 94.966V94.9409ZM452.795 192.745V121.464C452.795 103.782 443.067 87.8078 424.191 87.8078C405.314 87.8078 394.427 103.782 394.427 121.464V192.745H359.799V59.0241H391.831L394.401 75.2746C401.836 61.8623 417.865 56.7385 431.298 56.7385C448.183 56.7385 464.766 63.294 472.781 81.5538C485.357 62.7414 501.385 57.3162 519.708 57.3162C559.477 57.3162 578.933 80.6998 578.933 120.61V192.469H544.305V120.61C544.305 102.928 536.568 88.1092 517.994 88.1092C499.42 88.1092 487.675 103.506 487.675 121.188V192.469H452.77V192.745H452.795ZM712.48 59.3004H745.672V192.745H713.06L711.346 173.355C703.332 189.028 681.582 196.739 665.856 197.015C624.373 197.291 593.752 173.054 593.752 126.01C593.752 78.9667 625.809 55.8594 666.713 56.1608C685.312 56.1608 703.332 64.4242 711.346 77.8365L712.48 59.3004ZM628.355 126.01C628.355 151.378 646.677 166.498 669.838 166.498C724.199 166.498 724.199 85.5222 669.838 85.5222C646.954 85.5222 628.355 100.341 628.355 126.01ZM963.37 248.353V59.3004H995.704L997.998 77.8365C1008.86 63.0177 1027.46 56.4371 1043.49 56.4371C1086.68 56.4371 1115.29 86.9538 1115.29 126.286C1115.29 165.619 1089.53 196.136 1044.62 196.136C1029.75 196.136 1008 191.866 997.998 177.324V248.605H963.37V248.328V248.353ZM1080.69 126.312C1080.69 105.49 1065.82 88.3855 1040.92 88.3855C1016.02 88.3855 1001.15 105.49 1001.15 126.312C1001.15 147.133 1017.45 164.238 1040.92 164.238C1064.66 163.961 1080.69 147.133 1080.69 126.312ZM1248.91 59.3004H1282.1V192.745H1249.49L1247.78 173.355C1239.76 189.028 1218.01 196.739 1202.29 197.015C1160.8 197.291 1130.18 173.054 1130.18 126.01C1130.18 78.9667 1162.24 55.8594 1203.14 56.1608C1221.74 56.1608 1239.76 64.4242 1247.78 77.8365L1248.91 59.3004ZM1164.79 126.01C1164.79 151.378 1183.11 166.498 1206.27 166.498C1260.63 166.498 1260.63 85.5222 1206.27 85.5222C1183.39 85.5222 1164.79 100.341 1164.79 126.01ZM1450.23 59.3004L1364.69 248.353H1326.64L1352.67 190.46L1296.87 59.3004H1337.22L1358.39 116.893L1371.82 154.543L1386.42 117.747L1411.9 59.3004H1450.23ZM837.408 88.1092V55.8845C823.673 56.1608 805.351 58.7478 795.068 74.6969L792.498 59.3004H760.44V192.745H795.068V122.318C795.068 97.8042 821.682 88.1092 831.99 88.1092H837.433H837.408ZM948.601 55.5831L907.395 55.8594H907.118V0L872.49 3.41587V55.8845H852.177V88.1092H872.49V145.425C872.49 177.349 890.787 193.901 919.417 194.177H942.326V164.238H923.701C913.696 163.66 906.816 157.682 906.816 145.425V88.1092H907.395C907.975 88.1092 915.687 86.979 920.551 85.2459C932.572 81.5286 941.141 74.1192 946.005 62.44L948.576 55.6083L948.601 55.5831Z" fill="white"/><path style="--i:3" d="M1577.39 59.3076V74.9804L1513 160.251H1577.95V192.752H1460.08V179.064L1527.04 89.523H1465.24V59.5839H1577.39V59.3076Z" fill="white"/></svg></div>
+</footer>
+<p class="disc">Unofficial design study built from a Figma mockup. Not affiliated with or endorsed by SmartPayz.</p>
+</div>
+
+<script src="a/lenis.min.js"></script>
+<script>
+(function(){
+  var mo=document.documentElement.classList.contains('mo'),b=document.body;
+  /* fixed 1691 canvas scaled to the window on desktop */
+  function fit(){var w=innerWidth;b.style.zoom=(w>=1100)?(w/1691):''}
+  fit();addEventListener('resize',fit);
+  function z(){return parseFloat(b.style.zoom)||1}
+
+  var lenis=null;if(mo&&window.Lenis){lenis=new Lenis({lerp:.1,smoothWheel:true});(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(performance.now())}
+
+  /* header: hide on scroll down, show on scroll up; mobile menu */
+  var hdr=document.getElementById('hdr'),ly=0;
+  addEventListener('scroll',function(){var y=scrollY;if(!hdr.classList.contains('open'))hdr.classList.toggle('hide',y>300&&y>ly);ly=y},{passive:true});
+  var bg=hdr.querySelector('.burger');bg.addEventListener('click',function(){var o=hdr.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+
+  /* anchors */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');var el=id==='#top'?document.body:document.querySelector(id);if(!el)return;e.preventDefault();hdr.classList.remove('open');
+    var y=id==='#top'?0:el.getBoundingClientRect().top+scrollY-(innerWidth>=1100?100*z():80);if(lenis)lenis.scrollTo(Math.max(0,y));else scrollTo({top:y,behavior:'smooth'})})});
+
+  /* nav scrollspy */
+  var nl=[].slice.call(hdr.querySelectorAll('nav a:not(.btn)')),nt=nl.map(function(a){var h=a.getAttribute('href');return h==='#top'?document.querySelector('.hero'):document.querySelector(h)});
+  function spy(){var m=innerHeight*.4,best=0;nt.forEach(function(el,i){if(el&&el.getBoundingClientRect().top<m)best=i});nl.forEach(function(a,i){a.classList.toggle('on',i===best)})}
+  addEventListener('scroll',spy,{passive:true});spy();
+
+  /* reveal */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv,.rv-s,.div,.wm').forEach(function(el){io.observe(el)});
+
+  /* stats: odometer digits */
+  document.querySelectorAll('.st .num').forEach(function(n){var v=n.dataset.v,h='';
+    for(var i=0;i<v.length;i++){var c=v[i];if(/\d/.test(c)){var col='';for(var k=0;k<=10+(+c);k++)col+='<i>'+(k%10)+'</i>';h+='<span class="d" data-c="'+c+'" data-t="'+(10+(+c))+'"><span>'+col+'</span></span>'}else h+='<span>'+(c===' '?'&nbsp;':c)+'</span>'}
+    n.innerHTML=h;n.setAttribute('aria-label',v);n.querySelectorAll('.d').forEach(function(d){var m=document.createElement('span');m.textContent=d.dataset.c;n.appendChild(m);d.style.width=m.offsetWidth+'px';d.style.display='inline-flex';d.style.justifyContent='center';n.removeChild(m)})});
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;so.unobserve(e.target);
+    e.target.querySelectorAll('.d').forEach(function(d,i){var s=d.firstChild,t=+d.dataset.t,hh=d.offsetHeight;s.style.transitionDelay=(i*.08)+'s';s.style.transform='translateY('+(-t*hh)+'px)'})})},{threshold:.4});
+  document.querySelectorAll('.st .num').forEach(function(n){if(mo)so.observe(n);else n.querySelectorAll('.d').forEach(function(d){d.firstChild.style.transform='translateY('+(-d.dataset.t*d.offsetHeight)+'px)'})});
+
+  /* quiz */
+  var qs=[].slice.call(document.querySelectorAll('.q')),score=document.querySelector('.qscore');
+  qs.forEach(function(q){var bt=q.querySelectorAll('.yn button');bt.forEach(function(x){x.addEventListener('click',function(){bt.forEach(function(y){y.classList.toggle('on',y===x);y.setAttribute('aria-pressed',y===x)});q.dataset.a=x.textContent;q.classList.toggle('done',x.textContent==='No');upd()})})});
+  function upd(){var a=qs.filter(function(q){return q.dataset.a}).length,no=qs.filter(function(q){return q.dataset.a==='No'}).length;
+    if(!a){score.classList.remove('on');return}score.classList.add('on');
+    score.innerHTML=a<4?('Answered <b>'+a+' / 4</b>'):(no?'SmartPayz closes <b>'+no+' of 4</b> gaps in your stack.':'Your stack is in great shape. <b>SmartPayz keeps it that way.</b>')}
+
+  /* platform words slider */
+  var ws=[].slice.call(document.querySelectorAll('.pt .words span')),pd=[].slice.call(document.querySelectorAll('.prog i')),wi=0,wt=null,pt=document.querySelector('.pt');
+  function go(n){var o=wi;wi=(n+ws.length)%ws.length;ws.forEach(function(s,i){s.className=i===wi?'in':(i===o?'up':'dn')});
+    pd.forEach(function(p,i){p.className=i===wi?'on':''});void pd[wi].offsetWidth;pd[wi].classList.add('run');clearTimeout(wt);wt=setTimeout(function(){go(wi+1)},3600)}
+  document.querySelector('.prog').addEventListener('click',function(){go(wi+1)});
+  if(mo){var po=new IntersectionObserver(function(es){if(es[0].isIntersecting){go(0);po.disconnect()}},{threshold:.4});po.observe(pt)}
+  pt.addEventListener('pointermove',function(e){var r=pt.getBoundingClientRect();pt.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');pt.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')});
+
+  /* quote: words light up with scroll */
+  var qt=document.querySelector('.qtxt');qt.innerHTML=qt.textContent.split(' ').map(function(w){return '<span class="w">'+w+'</span>'}).join(' ');
+  var qw=[].slice.call(qt.querySelectorAll('.w'));
+
+  /* hero: pointer tilt on the S mark, scroll depth */
+  var hero=document.querySelector('.hero'),s=hero.querySelector('.s'),hbg=hero.querySelector('.bg'),tx=0,ty=0,cx=0,cy=0;
+  hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5});
+  hero.addEventListener('pointerleave',function(){tx=ty=0});
+
+  /* hero: light pulses running up the bars */
+  var cv=hero.querySelector('.lines'),cx2=cv.getContext('2d'),pulses=[];
+  function csize(){var r=hero.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d)}
+  csize();addEventListener('resize',csize);
+  var cols=[];for(var i=0;i<30;i++){cols.push(16+i*24.6)}for(var j=0;j<14;j++){cols.push(1345+j*24.6)}
+
+  var cmp=document.querySelectorAll('.cc');
+  function tick(t){var y=scrollY,vh=innerHeight;
+    cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;
+    var fl=mo?Math.sin(t/1400)*8:0;
+    s.style.transform='perspective(1200px) translate3d('+(cx*30)+'px,'+(cy*20+fl+y*.15/z())+'px,0) rotateY('+(cx*18)+'deg) rotateX('+(-cy*14)+'deg)';
+    hbg.style.transform='scale('+(1+Math.min(y,900)/5000)+')';
+    /* pulses */
+    if(mo&&y<1200){var W=cv.width,H=cv.height,k=W/1691;cx2.clearRect(0,0,W,H);
+      if(Math.random()<.08)pulses.push({x:cols[(Math.random()*cols.length)|0],y:843,v:2+Math.random()*3,l:60+Math.random()*120});
+      for(var p=pulses.length-1;p>=0;p--){var q=pulses[p];q.y-=q.v;if(q.y+q.l<0){pulses.splice(p,1);continue}
+        var g=cx2.createLinearGradient(0,q.y*k,0,(q.y+q.l)*k);g.addColorStop(0,'rgba(120,170,255,.9)');g.addColorStop(1,'rgba(0,96,255,0)');cx2.fillStyle=g;cx2.fillRect((q.x-1.5)*k,q.y*k,3*k,q.l*k)}}
+    /* quote words */
+    var r=qt.getBoundingClientRect(),pr=Math.max(0,Math.min(1,(vh*.85-r.top)/(r.height+vh*.35))),n=Math.round(pr*qw.length);
+    for(var w=0;w<qw.length;w++){var on=w<n;if(qw[w]._o!==on){qw[w]._o=on;qw[w].classList.toggle('on',on)}}
+    requestAnimationFrame(tick)}
+  if(!mo)qw.forEach(function(w){w.classList.add('on')});
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
