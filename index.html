@@ -68,8 +68,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .div{position:relative;height:11px;overflow:hidden}
 .div::before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:#ffffff1f}
 .div i{position:absolute;top:2px;width:7px;height:7px;background:var(--blue);margin-left:-3.5px}
-html.mo .div i{animation:blink 2.4s steps(1) infinite}
-@keyframes blink{50%{opacity:.25}}
 .div::after{content:"";position:absolute;top:5px;left:0;height:1px;width:220px;background:linear-gradient(90deg,transparent,#0060ff,transparent);transform:translateX(-220px);opacity:0}
 html.mo .div.vis::after{animation:sweep 2.6s var(--ease) .2s both}
 @keyframes sweep{0%{opacity:1;transform:translateX(-220px)}100%{opacity:1;transform:translateX(1691px)}}
@@ -116,8 +114,8 @@ html.mo .div.vis::after{animation:sweep 2.6s var(--ease) .2s both}
 .qz .ill{position:absolute;left:503px;top:0;width:538px}
 .qz .ill{aspect-ratio:538/572}
 .qz .ill .qb{position:absolute;left:0;top:34.6%;width:100%;height:auto}
-.s3{position:absolute;left:23%;top:0;width:45%;aspect-ratio:432/413}
-.s3 .fb{width:100%}
+.s3{position:absolute;left:31.6%;top:19.6%;width:36.4%;aspect-ratio:432/413}
+.s3 .fb{width:100%;height:auto;display:block}
 .qscore{position:absolute;left:50%;bottom:-6px;translate:-50% 0;font-size:16px;color:#ffffff99;opacity:0;transition:opacity .5s}
 .qscore.on{opacity:1}
 .qscore b{color:#fff;font-weight:500}
@@ -708,7 +706,7 @@ html.mo .ft .wm.vis path{transform:none}
       <div class="q rv"><p>If your primary PSP goes down at 11PM on a Friday, do you have automated cascading fallbacks to keep transactions flowing?</p><div class="yn"><button class="on" aria-pressed="true">No</button><button aria-pressed="false">Yes</button></div><span class="res">SmartPayz reroutes in real time, at any hour.</span></div>
       <div class="q rv" style="--d:.1s"><p>Is changing a routing rule or adding a new provider something your team can do without involving developers or waiting weeks?</p><div class="yn"><button class="on" aria-pressed="true">No</button><button aria-pressed="false">Yes</button></div><span class="res">With SmartPayz it is a self-service change.</span></div>
     </div>
-    <div class="ill rv-s" style="--d:.1s"><img class="qb" src="a/quiz_base.webp" alt="" loading="lazy" width="538" height="375"><div class="s3" aria-hidden="true" data-s3d='{"speed":0.3,"tilt":-0.22}'><img class="fb" src="a/hero_s.svg" alt="" width="432" height="413"></div></div>
+    <div class="ill rv-s" style="--d:.1s"><img class="qb" src="a/quiz_base.webp" alt="" loading="lazy" width="538" height="375"><div class="s3" aria-hidden="true" data-s3d='{"speed":0.3,"tilt":0}'><img class="fb" src="a/hero_s.svg" alt="" width="432" height="413"></div></div>
     <div class="col r">
       <div class="q rv" style="--d:.05s"><p>Do you have full visibility into exactly why a transaction fails, in real time?</p><div class="yn"><button class="on" aria-pressed="true">No</button><button aria-pressed="false">Yes</button></div><span class="res">SmartPayz logs every decline with full context.</span></div>
       <div class="q rv" style="--d:.15s"><p>Are you able to instantly configure market-specific payment flows that respect local player preferences?</p><div class="yn"><button class="on" aria-pressed="true">No</button><button aria-pressed="false">Yes</button></div><span class="res">Configure UX and logic per market in SmartPayz.</span></div>
@@ -877,7 +875,7 @@ html.mo .ft .wm.vis path{transform:none}
     return best?[].slice.call(best.children).filter(function(e){return e.tagName!=='mask'}):[]}
   var EZ='cubic-bezier(.22,1,.36,1)';
   function asmOnce(box){var ps=parts(box.querySelector('svg')),st=Math.min(70,900/ps.length);
-    ps.forEach(function(p,i){p.getAnimations().forEach(function(a){a.cancel()});p.animate([{opacity:0,transform:'translateY(-34px)'},{opacity:1,transform:'none'}],{duration:800,delay:120+i*st,easing:EZ,fill:'backwards'})})}
+    ps.forEach(function(p,i){p.getAnimations().forEach(function(a){a.cancel()});var d0=120+i*st,amp=i<2?2:3+(i%4)*1.5;p.animate([{opacity:0,transform:'translateY(-34px)'},{opacity:1,transform:'none'}],{duration:800,delay:d0,easing:EZ,fill:'backwards'});p.animate([{transform:'translateY(0)'},{transform:'translateY(-'+amp+'px)'},{transform:'translateY(0)'}],{duration:2400+(i%5)*420,delay:d0+800+(i%3)*260,iterations:Infinity,easing:'ease-in-out',composite:'add'})})}
   function asmLoop(box){var ps=parts(box.querySelector('svg')),st=Math.min(90,1500/ps.length);
     ps.forEach(function(p,i){var d0=i*st,amp=i<2?2:3+(i%4)*1.5,dur=2400+(i%5)*420;
       p.animate([{opacity:0,transform:'translateY(-30px)'},{opacity:1,transform:'none'}],{duration:900,delay:d0,easing:EZ,fill:'backwards'});
